@@ -2,6 +2,9 @@
   "name": "sevedkim-personal-website",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -9,11 +12,14 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
     "@vercel/analytics": "^1.3.1",
+    "mcp-handler": "^2.5.0",
     "next": "14.2.6",
     "react": "^18",
     "react-bootstrap-icons": "^1.11.4",
-    "react-dom": "^18"
+    "react-dom": "^18",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^20",
