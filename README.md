@@ -1,3 +1,73 @@
+This is Seve Kim's personal site, a [Next.js](https://nextjs.org/) app. A read-only [MCP](https://modelcontextprotocol.io) server at `/api/mcp` serves the public pages in this repo (profile, now, links, colophon, writing) over Streamable HTTP. No auth, no database, no secrets, no write tools.
+
+`https://www.seve.kim` currently serves a different static site, so that host will not answer `/api/mcp` until this app is what that domain deploys. Use localhost, or the Vercel URL of a deployment of this repo.
+
+## MCP server
+
+Endpoint: `http://localhost:3000/api/mcp` while `npm run dev` or `npm run start` is running. After a deploy of this app, use `https://<deployment-host>/api/mcp`.
+
+### Cursor
+
+`.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "seve-kim": {
+      "url": "http://localhost:3000/api/mcp"
+    }
+  }
+}
+```
+
+Swap the URL for the deployment host when you are not running the app locally. Streamable HTTP, no headers.
+
+### Claude Desktop
+
+Claude Desktop still launches local stdio servers. Proxy this endpoint with [`mcp-remote`](https://www.npmjs.com/package/mcp-remote):
+
+```json
+{
+  "mcpServers": {
+    "seve-kim": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "http://localhost:3000/api/mcp"]
+    }
+  }
+}
+```
+
+macOS config path: `~/Library/Application Support/Claude/claude_desktop_config.json`. Restart the app after editing.
+
+### MCP Inspector
+
+In one terminal, `npm run dev`. In another:
+
+```bash
+npx --yes @modelcontextprotocol/inspector
+```
+
+Open the printed URL. Transport: **Streamable HTTP**. URL: `http://localhost:3000/api/mcp`. Then use the tools tab (`get_profile`, `get_now`, `list_writing`, `read_writing`) or the resources tab (`site://profile`, `site://now`, `site://links`, `site://colophon`, `site://writing`, `site://writing/{slug}`).
+
+### curl
+
+```bash
+curl -s http://localhost:3000/api/mcp \
+  -H 'content-type: application/json' \
+  -H 'accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"curl","version":"0.0.1"}}}'
+
+curl -s http://localhost:3000/api/mcp \
+  -H 'content-type: application/json' \
+  -H 'accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
+
+curl -s http://localhost:3000/api/mcp \
+  -H 'content-type: application/json' \
+  -H 'accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_profile","arguments":{}}}'
+```
+
 This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
 ## Getting Started
